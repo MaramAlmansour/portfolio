@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maram AlMansoor Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#f7f5f0; --surface:#ffffff; --fg:#17181c; --muted:#5b5f6a; --line:#e2ded4;
+  --accent:#0f62fe; --accent-ink:#ffffff; --bar:#b9c4d8; --bar-hi:#0f62fe; --soft:#eaf0ff;
+  --display:"Space Grotesk",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101216; --surface:#181b21; --fg:#eceef3; --muted:#a0a6b4; --line:#2a2e37;
+  --accent:#78a9ff; --accent-ink:#0b0d11; --bar:#3a4458; --bar-hi:#78a9ff; --soft:#1b2437; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101216; --surface:#181b21; --fg:#eceef3; --muted:#a0a6b4; --line:#2a2e37;
+  --accent:#78a9ff; --accent-ink:#0b0d11; --bar:#3a4458; --bar-hi:#78a9ff; --soft:#1b2437; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.65;margin:0;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto;padding-block:32px 72px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0}
+a{color:var(--accent)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--mono);font-size:13px;color:var(--muted);flex-wrap:wrap}
+.hero{padding-block:72px 56px}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+h1{font-size:clamp(40px,8vw,72px);letter-spacing:-.02em;margin:14px 0 18px}
+.lead{font-size:clamp(18px,2.4vw,22px);max-width:640px;color:var(--muted);margin:0}
+section{padding-top:56px}
+h2{font-size:clamp(26px,4vw,34px);margin-bottom:8px}
+.sec-label{font-family:var(--mono);font-size:13px;color:var(--muted);margin-bottom:20px;display:block}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,4vw,36px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+.tags li{font-family:var(--mono);font-size:12.5px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:28px 0}
+.meta div{border-top:2px solid var(--accent);padding-top:10px}
+.meta b{display:block;font-family:var(--display);font-size:26px}
+.meta span{font-size:14px;color:var(--muted)}
+h3{font-size:20px;margin:34px 0 8px}
+p{margin:0 0 14px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:12px}
+.cols>div{background:var(--soft);border-radius:10px;padding:16px;min-width:0}
+.cols h4{margin:0 0 6px;font-family:var(--display);font-size:16px}
+.cols p{font-size:15px;margin:0;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tabs button{font:inherit;font-size:14px;padding:7px 14px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chart{display:grid;gap:12px;margin:18px 0 6px}
+.row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.row .name{font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+.track{position:relative;height:28px}
+.bar{height:100%;background:var(--bar);border-radius:0 4px 4px 0;min-width:2px;transition:width .35s;display:flex;align-items:center;justify-content:flex-end}
+.bar.hi{background:var(--bar-hi)}
+.val{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:13px;padding-left:8px;white-space:nowrap}
+.note{font-size:14px;color:var(--muted)}
+.chart-title{font-family:var(--display);font-size:17px}
+details{margin-top:14px}
+summary{cursor:pointer;font-size:14px;color:var(--muted)}
+.tw{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:20px 0;color:var(--fg)}
+.soon{border:1px dashed var(--line);border-radius:14px;padding:24px;color:var(--muted)}
+footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+#theme{font:inherit;font-family:var(--mono);font-size:13px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:4px 12px;cursor:pointer}
+@media (max-width:480px){.row{grid-template-columns:78px 1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span>Maram AlMansoor / portfolio</span>
+    <button id="theme" type="button" aria-label="Toggle light or dark theme">theme</button>
+  </nav>
+
+  <header class="hero">
+    <div class="eyebrow">MSc Computing, Cardiff University</div>
+    <h1>I build AI that learns by crashing into things.</h1>
+    <p class="lead">I design and test decision systems for real time control, and I care about measuring them honestly. My first project is my MSc dissertation, sponsored by IBM.</p>
+  </header>
+
+  <section id="dissertation">
+    <span class="sec-label">01 / Featured project</span>
+    <div class="card">
+      <h2>TORCS AI Destruction Derby with IBM Granite</h2>
+      <p class="note" style="margin-bottom:0">MSc dissertation, Cardiff University, IBM sponsored, 2026</p>
+      <ul class="tags">
+        <li>Python</li><li>UDP / SCR protocol</li><li>TORCS 1.3.4</li><li>IBM Granite</li><li>IBM Bob</li><li>Sensor fusion</li><li>Experiment design</li>
+      </ul>
+
+      <h3>The idea</h3>
+      <p>Most racing AI is judged by lap time. I wanted a task where survival and damage matter instead: a derby where your car has to stay alive while hitting opponents. The longer goal is a TORCS variant that students can use to learn Python and AI, by writing their own car and competing against other students' cars.</p>
+
+      <div class="meta">
+        <div><b>4</b><span>driving configurations</span></div>
+        <div><b>12</b><span>runs, about 6 minutes each</span></div>
+        <div><b>5</b><span>built in opponents per run</span></div>
+        <div><b>1908 m</b><span>A-Speedway, 25 m wide</span></div>
+      </div>
+
+      <h3>How the car drives</h3>
+      <p>The bot is a real time loop that talks to TORCS over UDP every 20 ms. It reads 19 track sensors and a 36 value opponent sensor, then decides in three layers.</p>
+      <div class="cols">
+        <div><h4>1. Stay on the road</h4><p>Base steering from the car angle and track position, plus speed control from the track sensor looking furthest ahead.</p></div>
+        <div><h4>2. Go after opponents</h4><p>A capped bias nudges steering toward the car ahead, but the base steering always keeps at least half the weight so it never drives itself off the track.</p></div>
+        <div><h4>3. Recover</h4><p>If the car ends up facing the wrong way or stuck, a recovery routine commits to a forward or reverse manoeuvre for 150 ticks, then hands control back.</p></div>
+      </div>
+      <p style="margin-top:16px">Three driving states, AGGRESSIVE, BALANCED and SURVIVAL, set the target speed and how hard the car chases. A fourth mode, ADAPTIVE, switches between them as damage builds up.</p>
+
+      <h3>Working with IBM Granite</h3>
+      <p>I used Granite models through the IBM Bob VS Code extension to help write and refine the code, with me reviewing and deciding at every step. The dissertation covers what that workflow was good at and where it needed a human.</p>
+
+      <h3>What I measured</h3>
+      <p>Each configuration ran three times. I used rate based metrics so runs of different lengths compare fairly, and logged everything to CSV.</p>
+
+      <div class="tabs" role="group" aria-label="Choose a metric" id="tabs"></div>
+      <div class="chart-title" id="ctitle"></div>
+      <div class="chart" id="chart" role="img" aria-label="Bar chart comparing the four configurations"></div>
+      <div class="note" id="cnote"></div>
+      <details>
+        <summary>View as a table</summary>
+        <div class="tw"><table id="tbl"></table></div>
+      </details>
+
+      <div class="callout">
+        <b>What the results actually say.</b> SURVIVAL took the fewest opponent hits and drove slowest, but it also had the highest damage rate and the most wall hits. ADAPTIVE was the fastest, stayed on the track the whole time and had no wall hits, but its damage rate sat in the middle. With three runs per configuration I treat these as patterns worth explaining, not proof of a winner.
+      </div>
+    </div>
+  </section>
+
+  <section id="fitbit">
+    <span class="sec-label">02 / Project</span>
+    <div class="card">
+      <h2>Fitbit Activity Dashboard</h2>
+      <p class="note" style="margin-bottom:0">Daily Activity, Heart Rate Intensity and Energy Expenditure: A Comprehensive Analysis</p>
+      <ul class="tags">
+        <li>Data cleaning</li><li>Dashboard design</li><li>KPI cards</li><li>Interactive filters</li><li>Fitbit Fitness Tracker dataset</li>
+      </ul>
+
+      <h3>The question</h3>
+      <p>How do daily activity levels relate to fitness and health measures like calories, heart rate and sleep? I built an interactive dashboard on the Fitbit Fitness Tracker dataset to find out, for anyone interested in fitness tracking and data driven lifestyle insights.</p>
+
+      <div class="meta">
+        <div><b>2.5K</b><span>average daily calories</span></div>
+        <div><b>94%</b><span>average sleep efficiency</span></div>
+        <div><b>79</b><span>average heart rate</span></div>
+        <div><b>9.3K</b><span>average daily steps</span></div>
+      </div>
+
+      <a href="fitbit-dashboard.jpg" target="_blank" rel="noopener" aria-label="Open the full size dashboard image"><img src="fitbit-dashboard.jpg" alt="The full Fitbit dashboard: KPI cards on top, then line, scatter, bar, box plot, column and area charts, with Day Type and Heart Rate Zone filters on the left" style="width:100%;height:auto;border:1px solid var(--line);border-radius:10px;display:block" loading="lazy"></a>
+      <p class="note" style="margin-top:8px">Tap the image to open it full size.</p>
+
+      <h3>What I did</h3>
+      <p>I explored and cleaned the data (checking missing values, removing duplicates, fixing data types and column formats), picked the metrics that mattered, designed the layout, built every visual and filter, and wrote up the findings.</p>
+
+      <h3>What the dashboard shows</h3>
+      <div class="cols">
+        <div><h4>Activity drives calories</h4><p>Calories burned rise with more active hours and more steps.</p></div>
+        <div><h4>Intensity matters</h4><p>Average daily calories climb from 2,453 in the resting zone to 2,864 in the high zone.</p></div>
+        <div><h4>Activity and sleep</h4><p>The link between active hours and sleep efficiency is weak, so more active hours did not strongly predict better sleep.</p></div>
+        <div><h4>Time of day</h4><p>Night accounts for 46.7% of daily calories, then morning at 29.9% and noon at 23.4%. Hourly burn peaks in the late afternoon.</p></div>
+        <div><h4>Weekday vs weekend</h4><p>Sleep is about the same (7.2 hours vs 7.1). Steps average 8.8K on weekends and 9.5K on weekdays.</p></div>
+        <div><h4>Filters</h4><p>Day type (weekday or weekend) and heart rate zone (resting, light, moderate, high) update the whole page.</p></div>
+      </div>
+
+      <div class="callout">
+        <b>Limits.</b> Findings depend on the users and days in the dataset, and these patterns show association, not cause. Next steps I would take: predictive models, more health metrics and finer user segments.
+      </div>
+    </div>
+  </section>
+
+  <section id="ames">
+    <span class="sec-label">03 / Project</span>
+    <div class="card">
+      <h2>Statistical Analysis of the Ames Housing Dataset</h2>
+      <p class="note" style="margin-bottom:0">MAT022 final group project, January 2026, in a team of three.</p>
+      <ul class="tags">
+        <li>R</li><li>ggplot2</li><li>dplyr</li><li>MASS</li><li>Hypothesis testing</li><li>Multiple linear regression</li><li>Model diagnostics</li>
+      </ul>
+
+      <h3>The question</h3>
+      <p>What drives house prices? Using sales from Ames, Iowa (2006 to 2010), we combined exploratory analysis, distribution fitting, hypothesis tests and a regression model to find out which features matter and how well they predict price.</p>
+
+      <div class="meta">
+        <div><b>2,930</b><span>property sales, 80+ variables</span></div>
+        <div><b>0.768</b><span>adjusted R squared</span></div>
+        <div><b>0.1865</b><span>test RMSE (log scale)</span></div>
+        <div><b>70/30</b><span>train and test split</span></div>
+      </div>
+
+      <h3>What we found</h3>
+      <div class="cols">
+        <div><h4>Prices are right skewed</h4><p>Mean $180,412 against a median of $160,000. A log normal curve fits both sale price and living area better than a normal one.</p></div>
+        <div><h4>Central air matters</h4><p>A Welch t test (t = 27.4, p below 2.2e-16) found homes with central air sell for about $84.6K more on average. The 95% confidence interval is $78.5K to $90.6K.</p></div>
+        <div><h4>Location matters</h4><p>A Welch one way ANOVA (F = 119.17, p below 2.2e-16) showed mean prices differ across neighbourhoods.</p></div>
+        <div><h4>Size, condition, age</h4><p>Living area, overall condition, year built, garage capacity and full bathrooms all had significant effects in the regression.</p></div>
+      </div>
+
+      <div class="cols" style="margin-top:20px">
+        <figure style="margin:0"><img src="ames-scatter.jpg" alt="Scatter plot of sale price against above ground living area, showing a clear positive relationship" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff" loading="lazy"><figcaption class="note">Larger homes sell for more.</figcaption></figure>
+        <figure style="margin:0"><img src="ames-rmse.jpg" alt="Bar chart comparing the test RMSE of the cleaned model at 0.1875 and the original model at 0.1865" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff" loading="lazy"><figcaption class="note">Out of sample error, original vs cleaned model.</figcaption></figure>
+      </div>
+      <figure style="margin:20px 0 0"><img src="ames-fit.jpg" alt="Histograms of sale price and living area with normal and log normal curves fitted, the log normal curve matching more closely" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff" loading="lazy"><figcaption class="note">Normal (blue) against log normal (red) fits.</figcaption></figure>
+
+      <h3>How we handled the awkward parts</h3>
+      <p>Prices were skewed, so we modelled the log of sale price. The central air groups had unequal variances (an F test rejected equal variances), so we used Welch's t test instead of the standard one. Neighbourhoods had very different group sizes, so we used a Welch ANOVA.</p>
+      <p>Diagnostic plots flagged three influential homes. One was a very large house (5,642 sq ft) with an unusually low price and another was in poor condition with a very high price. Refitting without two of them improved the in sample fit (adjusted R squared 0.7814), but the original model predicted unseen data slightly better, so we kept it.</p>
+
+      <div class="callout">
+        <b>Limits.</b> Neighbourhood and lot size were not in the final regression, relationships may not be linear, and a log price model is harder to read in dollars. Next steps would be more predictors, interactions and models like random forests.
+      </div>
+    </div>
+  </section>
+
+  <section id="energy">
+    <span class="sec-label">04 / Project</span>
+    <div class="card">
+      <h2>Energy Usage Prediction</h2>
+      <p class="note" style="margin-bottom:0">CMT307 Coursework 2 group project, in a team of six.</p>
+      <ul class="tags">
+        <li>Python</li><li>Kaggle</li><li>Google Colab</li><li>LightGBM</li><li>TensorFlow / Keras</li><li>scikit-learn</li><li>Feature engineering</li><li>Missing data imputation</li><li>ASHRAE dataset</li>
+      </ul>
+
+      <h3>The question</h3>
+      <p>How well can we predict hourly energy use in buildings, and do advanced models really beat simple ones? We built an end to end machine learning pipeline on the ASHRAE Great Energy Predictor III dataset and compared seven models, from linear regression to a tuned LightGBM and a neural network.</p>
+
+      <div class="meta">
+        <div><b>20.2M</b><span>hourly meter readings</span></div>
+        <div><b>1,449</b><span>buildings across 16 sites</span></div>
+        <div><b>7</b><span>models compared</span></div>
+        <div><b>0.648</b><span>best R squared (LightGBM)</span></div>
+      </div>
+
+      <h3>My part</h3>
+      <p>I worked on the baseline and LightGBM models and how they performed on the test set. The baselines (linear regression, decision tree, random forest) were trained on a 1M row sample and tested on 300,000 rows. LightGBM was trained on all 16.2M rows, with early stopping and a final tuned version.</p>
+      <div class="tw"><table style="min-width:420px">
+        <tr><th>Model</th><th>RMSE</th><th>MAE</th><th>R squared</th></tr>
+        <tr><td>Linear Regression</td><td>1.8593</td><td>1.3670</td><td>0.2027</td></tr>
+        <tr><td>Decision Tree</td><td>1.6383</td><td>0.9048</td><td>0.3809</td></tr>
+        <tr><td>Random Forest</td><td>1.3341</td><td>0.7924</td><td>0.5895</td></tr>
+        <tr><td>LightGBM (default)</td><td>1.3654</td><td>0.9633</td><td>0.5692</td></tr>
+        <tr><td><b>LightGBM (tuned)</b></td><td><b>1.2346</b></td><td><b>0.8001</b></td><td><b>0.6478</b></td></tr>
+      </table></div>
+
+      <h3>The messy data</h3>
+      <p>Floor count was missing for 82.65% of buildings and year built for 60%. Rather than pick a fill rule by instinct, we hid 10% of known values, tried five imputation methods, and measured which one recovered them best. A hierarchical grouped median (by site, primary use and size) won, with a reconstruction RMSE of 2.25 against 3.75 for a plain global median.</p>
+      <figure style="margin:16px 0 0"><img src="energy-impute.jpg" alt="Bar chart comparing five floor count imputation methods by MAE and RMSE, with the hierarchical grouped median the lowest" style="width:100%;max-width:560px;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff" loading="lazy"><figcaption class="note">Floor count imputation methods, lower is better.</figcaption></figure>
+
+      <h3>Other pipeline choices</h3>
+      <div class="cols">
+        <div><h4>Outliers</h4><p>One building (id 1099) used far more energy than the rest, so its extreme readings were removed, along with negative readings that looked like sensor errors.</p></div>
+        <div><h4>Cyclical time</h4><p>Hour and month were encoded with sine and cosine so the model sees that hour 23 is next to hour 0.</p></div>
+        <div><h4>Weather</h4><p>Each weather variable got its own method, such as zero for missing rainfall, the mode for cloud cover, and angle aware interpolation for wind direction.</p></div>
+        <div><h4>No data leakage</h4><p>An 80/20 split in time order, with no shuffling, so the models never learn from the future.</p></div>
+      </div>
+
+      <h3>Results</h3>
+      <p>Tuned LightGBM trained on the full 16.2M rows was best (RMSE 1.2346, R squared 0.6478). That is about 7.5% lower RMSE than the best baseline, Random Forest (1.3341). Linear regression was weakest (RMSE 1.8593, R squared 0.2027) and the neural network landed in between (RMSE 1.7705, R squared 0.2770). Hour of day, day of year and temperature were among the top predictors.</p>
+      <figure style="margin:16px 0 0"><img src="energy-models.jpg" alt="Three bar charts comparing seven models on RMSE, MAE and R squared, with the tuned LightGBM best on RMSE and R squared" style="width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff" loading="lazy"><figcaption class="note">All seven models. Tuned LightGBM is highlighted.</figcaption></figure>
+      <figure style="margin:16px 0 0"><img src="energy-pred.jpg" alt="Predicted against actual energy use for the tuned LightGBM and the neural network, LightGBM sitting much closer to the perfect fit line" style="width:100%;max-width:640px;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff" loading="lazy"><figcaption class="note">Predicted against actual, LightGBM (left) and neural network (right).</figcaption></figure>
+
+      <div class="callout">
+        <b>Limits.</b> The baselines and the neural network were trained on a 1M row sample because of memory, while LightGBM used all 16.2M rows, so the comparison is partly unfair to them. We also used one global model for every meter type. Next steps would be a model per meter type, lag features and LSTM networks.
+      </div>
+    </div>
+  </section>
+
+  <section id="urgency">
+    <span class="sec-label">05 / Project</span>
+    <div class="card">
+      <h2>Urgency Level Prediction</h2>
+      <p class="note" style="margin-bottom:0">Predicting call urgency from timestamp features and machine learning</p>
+      <ul class="tags">
+        <li>Python</li><li>scikit-learn</li><li>Random Forest</li><li>Feature engineering</li><li>Google Colab</li><li>Excel</li>
+      </ul>
+
+      <h3>The idea</h3>
+      <p>Can the time a call arrives help predict whether it is high urgency? I built a classifier that takes call records with timestamps and categories, and flags the calls likely to be high urgency.</p>
+
+      <div class="cols">
+        <div><h4>Features from time</h4><p>Hour of the day, day of the week and a weekend flag, all taken from each call's timestamp.</p></div>
+        <div><h4>Categorical data</h4><p>Categories turned into numbers with one hot encoding so the model can use them.</p></div>
+        <div><h4>The model</h4><p>A Random Forest classifier, with the trained model and encoder saved so they can be reused.</p></div>
+        <div><h4>Ready to use</h4><p>A single function reads a new Excel file, predicts urgency for every row and exports the results. A Colab notebook gives an interactive demo.</p></div>
+      </div>
+
+      <p style="margin-top:20px"><a href="https://github.com/MaramAlmansour/urgency-level-prediction" target="_blank" rel="noopener">See the code on GitHub</a></p>
+    </div>
+  </section>
+
+  <footer id="contact"><b style="color:var(--fg)">Get in touch</b><br>Email: <span id="em" style="user-select:all">maram0almansour@gmail.com</span> <button id="cp" type="button" style="font:inherit;font-size:12px;background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:2px 10px;cursor:pointer">copy</button><br><a href="https://www.linkedin.com/in/maram-al-mansoor-439b5719b" target="_blank" rel="noopener">LinkedIn</a></footer>
+</div>
+
+<script>
+var DATA=[
+ {n:"AGGRESSIVE",v:{dps:8.30,hpm:2.05,spd:96.5,hits:12.7,wall:0.3,track:99.5}},
+ {n:"BALANCED",v:{dps:9.17,hpm:1.99,spd:91.1,hits:12.0,wall:1.0,track:99.3}},
+ {n:"SURVIVAL",v:{dps:10.50,hpm:1.14,spd:77.1,hits:7.0,wall:3.0,track:98.3}},
+ {n:"ADAPTIVE",v:{dps:9.35,hpm:2.11,spd:99.1,hits:13.0,wall:0.0,track:100.0}}
+];
+var METRICS=[
+ {k:"dps",l:"Damage per second",u:"",d:2,note:"Lower is better. Damage taken divided by run time.",best:"min"},
+ {k:"hpm",l:"Opponent hits per minute",u:"",d:2,note:"Higher means more contact with opponents.",best:"max"},
+ {k:"spd",l:"Average speed",u:" km/h",d:1,note:"Higher means the car kept its pace.",best:"max"},
+ {k:"wall",l:"Wall hits per run",u:"",d:1,note:"Lower is better.",best:"min"},
+ {k:"track",l:"Time on track",u:"%",d:1,note:"Share of each run spent on the track surface.",best:"max"}
+];
+var cur=0,tabs=document.getElementById("tabs"),chart=document.getElementById("chart");
+function fmt(x,m){return x.toFixed(m.d)+m.u}
+function draw(){
+  var m=METRICS[cur];
+  document.getElementById("ctitle").textContent=m.l;
+  document.getElementById("cnote").textContent=m.note+" Mean of 3 runs per configuration. Highlighted bar marks the best value.";
+  var vals=DATA.map(function(d){return d.v[m.k]}),mx=Math.max.apply(null,vals)||1;
+  var best=m.best==="min"?Math.min.apply(null,vals):Math.max.apply(null,vals);
+  chart.innerHTML="";
+  DATA.forEach(function(d){
+    var v=d.v[m.k],w=Math.max(v/mx*78,0);
+    var r=document.createElement("div");r.className="row";
+    r.innerHTML='<div class="name">'+d.n+'</div><div class="track"><div class="bar'+(v===best?' hi':'')+'" style="width:'+w+'%" title="'+d.n+': '+fmt(v,m)+'"></div><div class="val" style="left:'+w+'%">'+fmt(v,m)+'</div></div>';
+    chart.appendChild(r);
+  });
+  Array.prototype.forEach.call(tabs.children,function(b,i){b.setAttribute("aria-pressed",i===cur)});
+}
+METRICS.forEach(function(m,i){
+  var b=document.createElement("button");b.type="button";b.textContent=m.l;
+  b.onclick=function(){cur=i;draw()};tabs.appendChild(b);
+});
+var t="<tr><th>Configuration</th>"+METRICS.map(function(m){return"<th>"+m.l+"</th>"}).join("")+"</tr>";
+DATA.forEach(function(d){t+="<tr><td>"+d.n+"</td>"+METRICS.map(function(m){return"<td>"+fmt(d.v[m.k],m)+"</td>"}).join("")+"</tr>"});
+document.getElementById("tbl").innerHTML=t;
+draw();
+document.getElementById("cp").onclick=function(){var b=this;try{navigator.clipboard.writeText("maram0almansour@gmail.com").then(function(){b.textContent="copied"},function(){b.textContent="select above"})}catch(e){b.textContent="select above"}};
+document.getElementById("theme").onclick=function(){
+  var r=document.documentElement,dark=r.getAttribute("data-theme")==="dark"||(!r.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches);
+  r.setAttribute("data-theme",dark?"light":"dark");
+};
+</script>
+</body>
+</html>

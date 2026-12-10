@@ -21,4 +21,5 @@ Python, SQL, Pandas, NumPy, R, scikit-learn, LightGBM, TensorFlow/Keras, Power B
 ## Contact
 
 - Email: maram0almansour@gmail.com
+- Phone: +966 58 058 0640
 - LinkedIn: [maram-al-mansoor](https://www.linkedin.com/in/maram-al-mansoor-439b5719b)
